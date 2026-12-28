@@ -1,0 +1,25 @@
+name: check
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Empty or delete README.md in a pull request to get a failing check.
+      - name: README.md is not empty
+        run: |
+          if [ ! -s README.md ]; then
+            echo "README.md is missing or empty"
+            exit 1
+          fi
+          echo "README.md is fine"
